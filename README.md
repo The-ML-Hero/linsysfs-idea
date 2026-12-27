@@ -30,10 +30,9 @@ almost none of those files, so `lscpu` on FreeBSD prints this:
 | L2 / L3                  | not shown           | 4 MiB / 16 MiB    |
 | NUMA nodes               | not shown           | 1                 |
 
-<table><tr><td>
+
 `lscpu` is only an example. I use it as the test program because it reads most of these
 files and prints them, but any Linux program that reads them has the same problem.
-</td></tr></table>
   
 It can be seen that the cache information and NUMA nodes were not printed at all.
 The VM has only 4 CPUs, so its numbers are not supposed to match the laptop, but
