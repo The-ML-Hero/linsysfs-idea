@@ -49,25 +49,33 @@ in `mp_x86.c`?**
 
 ## Plan
 
-1. **Topology.** Fill the four `topology/` files with real values from `topo_root`.
-   `thread_siblings` comes first, because `lscpu` checks for it before it counts cores.
-   For `core_id`, I would keep only the `package shift - core shift` least significant
-   bits of the core's `hwid`, because Linux numbers the cores inside each package.
-   Test: on my VM, `lscpu` should show 1 thread per core, 4 cores per socket and
-   1 socket, instead of 0, 0 and 0.
-2. **Caches.** The boot code already asks the CPU about each cache, but it keeps only the
-   level and which CPUs share it. I would also keep the type, size, line size, ways and sets,
-   stop skipping the instruction cache, and create `cache/indexN/`, on both Intel and
-   AMD.
-   Test: `lscpu` shows the right L1d, L1i, L2 and L3.
-3. **NUMA.** FreeBSD already has the list of CPUs in each memory domain, so I
-   would mostly have to create `node/nodeN/cpumap` and print it.
-   Test: `lscpu` shows the right nodes and CPUs.
+1. **Topology.** I would start with the four `topology/` files and fill them with
+   the real values from `topo_root`. `thread_siblings` has to come first, because
+   `lscpu` checks for it before it counts the cores. `core_id` needs one extra step:
+   Linux numbers the cores inside each package, so I would keep only the
+   `package shift - core shift` least significant bits of the core's `hwid`. When this
+   is done, `lscpu` on my VM should show 1 thread per core, 4 cores per socket and
+   1 socket, instead of all zeros.
 
-Main test: a Linux VM and a FreeBSD VM in QEMU with the same CPU settings, running the
-same `lscpu` binary, should show the same topology, cache and NUMA lines. I will repeat
-it with different core, thread, socket and node counts.
+2. **Caches.** The boot code already asks the CPU about each cache, but it only keeps
+   the level and which CPUs share it. I would also keep the type, size, line size,
+   ways and sets, and stop skipping the instruction cache. Then I would create the
+   `cache/indexN/` directories from this, for both Intel and AMD. When this is done,
+   `lscpu` should show the correct L1d, L1i, L2 and L3 sizes.
 
+3. **NUMA.** FreeBSD already has the list of CPUs in each memory domain, so I would
+   mostly have to create `node/nodeN/cpumap` and print it. When this is done, `lscpu`
+   should show the correct NUMA nodes and the CPUs in each one.
+
+To test all three, I would run the same `lscpu` binary on a Linux VM and a FreeBSD VM
+in QEMU with the same CPU settings. Both should show the same topology, cache and NUMA
+lines. I would repeat this with different numbers of cores, threads, sockets and nodes.
+
+I think this is a small project (90 hours). Does that seem Ok? It would cover amd64
+only, and the files would be read-only. If there is time left, I would add `cpufreq/`.
+PCI, GPU, disks, cgroups and other architectures are out of scope.
+
+**TLDR;**
 - **Size:** I think this is a small project (90 hours). Does that seem OK?
 - **In scope:** amd64, read-only.
 - **If there is time:** `cpufreq/`.
