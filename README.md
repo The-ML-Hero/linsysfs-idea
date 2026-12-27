@@ -135,5 +135,6 @@ Three cases need extra care:
 
 ## AI use
 
-I used AI to help trace the files, find where the values are kept and explain
-unfamiliar code.
+I used AI to help trace the files, find where the values are kept, understand
+unfamiliar code and help with the writing. I ran all the experiments myself, and
+checked what it told me against the output from my VM.
