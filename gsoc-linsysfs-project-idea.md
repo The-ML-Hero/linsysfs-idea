@@ -67,12 +67,12 @@ in `mp_x86.c`?**
    `lscpu` should show the correct L1 data, L1 instruction, L2 and L3 sizes.
 
 3. **NUMA.** FreeBSD already has the list of CPUs in each memory domain, so I would
-   mostly have to create `node/nodeN/cpumap` and print it. Running lscpu should then show the correct  NUMA nodes and the CPUs belonging to each node.
+   mostly have to create `node/nodeN/cpumap` and print it. Running `lscpu` should then show the correct  NUMA nodes and the CPUs belonging to each node.
 
-I would use QEMU to test CPU topology and NUMA configurations that cannot be configured through VirtualBox's standard settings.
-
-It would cover amd64 only, and the files would be read-only. If there is time left, I would add `cpufreq/`.
-PCI, GPU, disks, cgroups and other architectures are out of scope.
+I would use QEMU to test CPU topology and NUMA configurations that cannot be configured
+through VirtualBox's standard settings. I would run the same `lscpu` binary on Linux and
+FreeBSD VMs with the same settings, and both should show the same topology, cache and
+NUMA lines.
 
 **Scope**
 - **Size:** I think this is a small project (90 hours). Does that seem OK?
