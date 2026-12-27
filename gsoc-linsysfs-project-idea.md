@@ -62,21 +62,16 @@ in `mp_x86.c`?**
    1 socket, instead of all zeros.
 
 2. **Caches.** The boot code already asks the CPU about each cache, but it only keeps
-   the level and which CPUs share it. I would also keep the type, size, line size,
-   ways and sets, and stop skipping the instruction cache. Then I would create the
-   `cache/indexN/` directories from this, for both Intel and AMD. Successful completion
-   would mean `lscpu` should show the correct L1 data, L1 instruction, L2 and L3 sizes.
+   the level and which CPUs share it. I would also retain the cache type, size, line size, associativity and number of sets, including the information for instruction caches. Then I would create the
+   `cache/indexN/` directories from this, for both Intel and AMD. On successful completion
+   `lscpu` should show the correct L1 data, L1 instruction, L2 and L3 sizes.
 
-4. **NUMA.** FreeBSD already has the list of CPUs in each memory domain, so I would
-   mostly have to create `node/nodeN/cpumap` and print it. This can be checked on
-   successful completion by running `lscpu`, which should show the correct NUMA nodes and the CPUs in  each one.
+3. **NUMA.** FreeBSD already has the list of CPUs in each memory domain, so I would
+   mostly have to create `node/nodeN/cpumap` and print it. Running lscpu should then show the correct  NUMA nodes and the CPUs belonging to each node.
 
-To test all three, I would run the same `lscpu` binary on a Linux VM and a FreeBSD VM
-in QEMU with the same CPU settings. Both should show the same topology, cache and NUMA
-lines. I would repeat this with different numbers of cores, threads, sockets and nodes.
+I would use QEMU to test CPU topology and NUMA configurations that cannot be configured through VirtualBox's standard settings.
 
-I think this is a small project (90 hours). It would cover amd64
-only, and the files would be read-only. If there is time left, I would add `cpufreq/`.
+It would cover amd64 only, and the files would be read-only. If there is time left, I would add `cpufreq/`.
 PCI, GPU, disks, cgroups and other architectures are out of scope.
 
 **Scope**
