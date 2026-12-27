@@ -1,5 +1,9 @@
 # linsysfs: Add CPU topology, caches and NUMA nodes
 
+**TLDR:** `lscpu` shows 0 cores on FreeBSD because linsysfs is missing most of the
+CPU files. I want to add the topology, cache and NUMA files, and I need advice on how
+to expose `topo_root`.
+
 This GSoC 2027 idea for FreeBSD is based on the "/sys/ emulation" entry on
 [Warner Losh's idea page](https://wiki.freebsd.org/WarnerLosh/IdeaPage). I have
 done some preliminary reading of the relevant source files for this project, and
@@ -60,22 +64,22 @@ in `mp_x86.c`?**
 2. **Caches.** The boot code already asks the CPU about each cache, but it only keeps
    the level and which CPUs share it. I would also keep the type, size, line size,
    ways and sets, and stop skipping the instruction cache. Then I would create the
-   `cache/indexN/` directories from this, for both Intel and AMD. When this is done,
-   `lscpu` should show the correct L1d, L1i, L2 and L3 sizes.
+   `cache/indexN/` directories from this, for both Intel and AMD. Successful completion
+   would mean `lscpu` should show the correct L1 data, L1 instruction, L2 and L3 sizes.
 
-3. **NUMA.** FreeBSD already has the list of CPUs in each memory domain, so I would
-   mostly have to create `node/nodeN/cpumap` and print it. When this is done, `lscpu`
-   should show the correct NUMA nodes and the CPUs in each one.
+4. **NUMA.** FreeBSD already has the list of CPUs in each memory domain, so I would
+   mostly have to create `node/nodeN/cpumap` and print it. This can be checked on
+   successful completion by running `lscpu`, which should show the correct NUMA nodes and the CPUs in  each one.
 
 To test all three, I would run the same `lscpu` binary on a Linux VM and a FreeBSD VM
 in QEMU with the same CPU settings. Both should show the same topology, cache and NUMA
 lines. I would repeat this with different numbers of cores, threads, sockets and nodes.
 
-I think this is a small project (90 hours). Does that seem Ok? It would cover amd64
+I think this is a small project (90 hours). It would cover amd64
 only, and the files would be read-only. If there is time left, I would add `cpufreq/`.
 PCI, GPU, disks, cgroups and other architectures are out of scope.
 
-**TLDR;**
+**Scope**
 - **Size:** I think this is a small project (90 hours). Does that seem OK?
 - **In scope:** amd64, read-only.
 - **If there is time:** `cpufreq/`.
