@@ -45,6 +45,7 @@ they should not be 0 either. This was with my PR (mentioned below) applied.
   every CPU as its own core in package 0.
 - [Bug 302541](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=302541): a
   Linux signal handling bug I found by running `lscpu` as root.
+- [PR #2688](https://github.com/freebsd/freebsd-src/pull/2688) a Linux signal handling bug.
 
 ## Main question
 
